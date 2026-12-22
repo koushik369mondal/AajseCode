@@ -8,12 +8,23 @@
 </head>
 
 <body>
-    <h1>Hi {{request.user.username}}, View {{len}} News</h1>
+    {% if request.user.is_authenticated %}
+    <h1>Hi {{request.user.username}}, View {{len}} News:</h1>
+    <form method="post" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button type="submit">Logout</button>
+    </form>
+    {% else %}
+    <h1>Please log in to view news.</h1>
+    {% endif %}
+
     {% for news in news %}
-    <a href={% url 'detail_news' news.id %}>
+    <a href="{% url 'detail_news' news.id %}">
         <h2>{{news.title}}</h2>
     </a>
     {% endfor %}
 </body>
+
+
 
 </html>
