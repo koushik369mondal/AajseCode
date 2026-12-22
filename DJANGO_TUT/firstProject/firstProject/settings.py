@@ -10,6 +10,7 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/6.1/ref/settings/
 """
 
+from django.conf.global_settings import LOGIN_REDIRECT_URL
 from pathlib import Path
 import os
 
@@ -133,4 +134,5 @@ MAILERS = {
 MEDIA_URL = "/media/"
 MEDIA_ROOT = os.path.join(BASE_DIR, "uploads")
 AUTH_USER_MODEL = "authentication.Author"
+LOGIN_REDIRECT_URL = "/news/"
 
