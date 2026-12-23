@@ -1,16 +1,14 @@
 from django.shortcuts import render, redirect
-from .forms import AuthorSignupForm
+from .forms import SignUpForm
 
 
-# Create your views here.
 def signup(request):
-    if request.POST:
-        form = AuthorSignupForm(request.POST, request.FILES)
+    if request.method == "POST":
+        form = SignUpForm(request.POST, request.FILES)
         if form.is_valid():
             form.save()
             return redirect("login")
-        else:
-            return render(request, "signup.html", {"form": form})  
     else:
-        form = AuthorSignupForm()
-        return render(request, "signup.html", {"form": form})
+        form = SignUpForm()
+
+    return render(request, "signup.html", {"form": form})

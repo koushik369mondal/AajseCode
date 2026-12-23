@@ -3,7 +3,7 @@ from django.contrib.auth.forms import UserCreationForm
 from .models import Author
 
 
-class AuthorSignupForm(UserCreationForm):
+class SignUpForm(UserCreationForm):
     email = forms.EmailField(max_length=200, help_text="Required")
 
     class Meta:
@@ -13,7 +13,11 @@ class AuthorSignupForm(UserCreationForm):
             "username",
             "email",
             "name",
-            "bio",
+            "subtitle",
+            "biography",
             "password1",
             "password2",
         ]
+
+
+AuthorSignupForm = SignUpForm

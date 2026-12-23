@@ -4,31 +4,42 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Document</title>
+  <title>News Home</title>
 </head>
 
 <body>
-  <div style="display: flex; align-items: baseline; gap: 10px;">
+  <header>
     {% if request.user.is_authenticated %}
-    <h1>Hi {{ request.user.username }},</h1>
+      <h1>Hi {{ request.user.username }},</h1>
+      <form method="POST" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button type="submit">Logout</button>
+      </form>
+    {% else %}
+      <nav>
+        <a href="{% url 'login' %}">Login</a> |
+        <a href="{% url 'signup' %}">Sign Up</a>
+      </nav>
     {% endif %}
+  </header>
+
+  <main>
     <h2>View {{ len }} News:</h2>
-  </div>
-
-  {% if request.user.is_authenticated %}
-  <form method="POST" action="{% url 'logout' %}">
-    {% csrf_token %}
-    <button type="submit">Logout</button>
-  </form>
-  {% else %}
-  <a href="{% url 'login' %}">Login</a>
-  {% endif %}
-
-  {% for item in news %}
-  <a href="{% url 'detail_news' item.id %}">
-    <h2>{{ item.title }}</h2>
-  </a>
-  {% endfor %}
+    {% for item in news %}
+      <article>
+        <a href="{% url 'detail' item.pk %}">
+          <h3>{{ item.title }}</h3>
+        </a>
+        {% if item.author %}
+          <small>By {{ item.author }} on {{ item.created_at }}</small>
+        {% else %}
+          <small>Published on {{ item.created_at }}</small>
+        {% endif %}
+      </article>
+    {% empty %}
+      <p>No news articles available yet.</p>
+    {% endfor %}
+  </main>
 </body>
 
 </html>

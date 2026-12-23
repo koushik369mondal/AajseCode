@@ -1,8 +1,8 @@
-
 from django.urls import path
-from .views import home, detail_news
+from .views import detail, home
 
 urlpatterns = [
-    path('', home, name="home"),
-    path("detail/<int:pk>/", detail_news, name="detail_news")
+    path("", home, name="home"),
+    path("<int:pk>/", detail, name="detail"),
+    path("detail/<int:pk>/", detail, name="detail_news"),
 ]
