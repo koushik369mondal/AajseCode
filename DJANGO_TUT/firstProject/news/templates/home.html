@@ -8,38 +8,37 @@
 </head>
 
 <body>
-  <header>
-    {% if request.user.is_authenticated %}
-      <h1>Hi {{ request.user.username }},</h1>
-      <form method="POST" action="{% url 'logout' %}">
-        {% csrf_token %}
-        <button type="submit">Logout</button>
-      </form>
-    {% else %}
-      <nav>
-        <a href="{% url 'login' %}">Login</a> |
-        <a href="{% url 'signup' %}">Sign Up</a>
-      </nav>
-    {% endif %}
-  </header>
+  {% if request.user.is_authenticated %}
+  <h1>Hi {{ request.user.username }}, View {{ len }} News:</h1>
+  {% else %}
+  <h1>View {{ len }} News:</h1>
+  <nav>
+    <a href="{% url 'login' %}">Login</a> |
+    <a href="{% url 'signup' %}">Sign Up</a>
+  </nav>
+  {% endif %}
 
-  <main>
-    <h2>View {{ len }} News:</h2>
-    {% for item in news %}
-      <article>
-        <a href="{% url 'detail' item.pk %}">
-          <h3>{{ item.title }}</h3>
-        </a>
-        {% if item.author %}
-          <small>By {{ item.author }} on {{ item.created_at }}</small>
-        {% else %}
-          <small>Published on {{ item.created_at }}</small>
-        {% endif %}
-      </article>
-    {% empty %}
-      <p>No news articles available yet.</p>
-    {% endfor %}
-  </main>
+  <p>Page view counter: {{ request.page_views }}</p>
+
+  {% if request.user.is_authenticated %}
+  <form method="POST" action="{% url 'logout' %}">
+    {% csrf_token %}
+    <button type="submit">Logout</button>
+  </form>
+  {% endif %}
+
+  {% for item in news %}
+  <article>
+    <a href="{% url 'detail' item.pk %}">
+      <h3>{{ item.title }}</h3>
+    </a>
+    {% if item.author %}
+    <small>By {{ item.author }} on {{ item.created_at }}</small>
+    {% else %}
+    <small>Published on {{ item.created_at }}</small>
+    {% endif %}
+  </article>
+  {% endfor %}
 </body>
 
 </html>
